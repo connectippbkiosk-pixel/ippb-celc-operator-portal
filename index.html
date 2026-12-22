@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operator Service Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f3f6;color:#252735}
+header{height:76px;background:#87001f;color:white;display:flex;align-items:center;padding:0 22px;gap:25px}
+.brand{font-size:19px;font-weight:bold;line-height:1.35}
+.brand small{display:block;font-size:11px;font-weight:normal}
+.header-title{border-left:2px solid #fff;padding-left:25px;font-size:22px;font-weight:bold}
+.login-page{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:25px;background:#f6f6f8}
+.login-card{background:#fff;width:min(570px,100%);padding:35px 40px;border:1px solid #ddd;border-radius:12px;box-shadow:0 5px 25px #0001}
+.login-title{text-align:center;color:#87001f;font-size:30px;font-weight:bold;margin-bottom:8px}
+.sub{text-align:center;margin-bottom:30px;color:#333}
+label{display:block;font-weight:bold;margin:17px 0 8px}
+input{width:100%;padding:15px;border:1px solid #bfc4cc;border-radius:7px;font-size:16px}
+.captcha-row{display:flex;gap:12px;align-items:center}
+.captcha{padding:14px;background:#eee;letter-spacing:6px;font-size:20px;font-weight:bold;white-space:nowrap}
+.login-btn{width:100%;padding:16px;margin-top:25px;background:#920020;color:white;border:0;border-radius:7px;font-size:19px;font-weight:bold;cursor:pointer}
+.help{margin-top:23px;display:flex;justify-content:space-between;color:#344d75}
+.notice{text-align:center;font-size:11px;color:#777;margin-top:20px}
+#dashboard{display:none}
+.topbar{height:64px;background:#920020;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.topbar strong{font-size:21px}
+.profile{font-size:13px;text-align:right}
+.layout{display:flex;min-height:calc(100vh - 140px)}
+.sidebar{width:235px;background:#fff;border-right:1px solid #ddd;flex-shrink:0}
+.side-item{padding:12px 17px;border-bottom:1px solid #f1f1f1;font-size:14px;cursor:pointer}
+.side-item:hover,.side-item.active{background:#fff0f1;color:#a00026}
+.content{flex:1;padding:22px;min-width:0}
+.welcome{font-size:20px;font-weight:bold;margin-bottom:5px}
+.muted{font-size:13px;color:#666;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat,.service,.section{background:#fff;border:1px solid #e1e1e1;border-radius:7px;padding:17px;text-align:center}
+.stat b{display:block;font-size:30px;color:#cf142b;margin:12px}
+.stat.wallet b{color:#1680c7}
+.section-title{font-size:19px;font-weight:bold;margin:24px 0 12px}
+.services{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));gap:10px}
+.service{cursor:pointer;min-height:105px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.service:hover{border-color:#a00026;background:#fffafa}
+.service .ico{font-size:30px;color:#b0002c}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.section{text-align:left}
+.section h3{margin:0 0 15px;color:#333}
+.section p{margin:8px 0;color:#344b78;font-size:14px}
+footer{text-align:center;color:#777;font-size:11px;padding:15px}
+@media(max-width:850px){
+ .layout{display:block}
+ .sidebar{width:100%;display:flex;overflow-x:auto}
+ .side-item{white-space:nowrap}
+ .services{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:1fr}
+ .bottom-grid{grid-template-columns:1fr}
+ .header-title{font-size:16px}
+}
+@media(max-width:480px){
+ header{padding:12px;gap:10px}
+ .brand{font-size:14px}
+ .header-title{font-size:13px;padding-left:10px}
+ .login-card{padding:25px 18px}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .content{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">INDIA POST<br>PAYMENTS BANK<small>Independent Interface Preview</small></div>
+ <div class="header-title">OPERATOR SERVICE PORTAL</div>
+</header>
+
+<div id="loginPage" class="login-page">
+ <div class="login-card">
+  <div class="login-title">◉ Login</div>
+  <div class="sub">Operator Portal Interface Preview</div>
+  <label>Operator ID</label>
+  <input type="text" placeholder="Enter Operator ID">
+  <label>Password</label>
+  <input type="password" placeholder="Enter Password">
+  <label>Enter Captcha</label>
+  <div class="captcha-row">
+   <div class="captcha">A 7 K 3 P</div>
+   <input type="text" placeholder="Enter Captcha">
+  </div>
+  <button class="login-btn" onclick="showDashboard()">Login Preview →</button>
+  <div class="help"><span>🔒 Password Help</span><span>ⓘ Help Desk</span></div>
+  <div class="notice">Independent visual interface. No credentials are transmitted or stored.</div>
+ </div>
+</div>
+
+<div id="dashboard">
+ <div class="topbar">
+  <strong>OPERATOR SERVICE PORTAL</strong>
+  <div class="profile">Operator Preview<br>Service Dashboard</div>
+ </div>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-item active">⌂ Dashboard</div>
+   <div class="side-item">♙ Aadhaar Services</div>
+   <div class="side-item">▣ IPPB Banking Services</div>
+   <div class="side-item">▤ AEPS Services</div>
+   <div class="side-item">◷ Money Transfer</div>
+   <div class="side-item">♧ Cash Deposit</div>
+   <div class="side-item">⇩ Cash Withdrawal</div>
+   <div class="side-item">₹ Balance Enquiry</div>
+   <div class="side-item">▤ Mini Statement</div>
+   <div class="side-item">▣ Bharat BillPay</div>
+   <div class="side-item">▧ Mobile Recharge</div>
+   <div class="side-item">▤ Reports</div>
+   <div class="side-item">▣ Wallet & Settlement</div>
+   <div class="side-item">⚙ Settings</div>
+  </aside>
+
+  <main class="content">
+   <div class="welcome">Welcome, Operator</div>
+   <div class="muted">Dashboard Overview | Sample Information</div>
+
+   <div class="stats">
+    <div class="stat">☀ Aadhaar Transactions<b>0</b>Today</div>
+    <div class="stat">🔴 IPPB Banking Transactions<b>0</b>Today</div>
+    <div class="stat wallet">💳 Wallet Balance<b>₹ 0.00</b>Available Balance</div>
+   </div>
+
+   <div class="section-title">Aadhaar Services</div>
+   <div class="services">
+    <div class="service"><span class="ico">♙</span>New Enrolment</div>
+    <div class="service"><span class="ico">▤</span>Demographic Update</div>
+    <div class="service"><span class="ico">◎</span>Biometric Update</div>
+    <div class="service"><span class="ico">✓</span>Check Aadhaar Status</div>
+    <div class="service"><span class="ico">▣</span>Aadhaar PVC Print</div>
+    <div class="service"><span class="ico">♙</span>Lock / Unlock</div>
+    <div class="service"><span class="ico">◇</span>E-KYC Authentication</div>
+    <div class="service"><span class="ico">➜</span>View All Services</div>
+   </div>
+
+   <div class="section-title">IPPB Banking Services</div>
+   <div class="services">
+    <div class="service"><span class="ico">♙</span>Account Opening</div>
+    <div class="service"><span class="ico">₹</span>AEPS Cash Withdrawal</div>
+    <div class="service"><span class="ico">₹</span>Balance Enquiry</div>
+    <div class="service"><span class="ico">▤</span>Mini Statement</div>
+    <div class="service"><span class="ico">⌂</span>Fund Transfer</div>
+    <div class="service"><span class="ico">▤</span>Statement Request</div>
+   </div>
+
+   <div class="bottom-grid">
+    <div class="section">
+     <h3>📊 Reports</h3>
+     <p>• Account Statement</p>
+     <p>• Statement History</p>
+     <p>• Daily Transaction Report</p>
+     <p>• Commission Report</p>
+    </div>
+    <div class="section">
+     <h3>♧ Messages / Alerts</h3>
+     <p style="text-align:center;margin-top:30px">ⓘ No new alerts at this time.</p>
+    </div>
+   </div>
+   <footer>Independent Interface Preview | Sample Dashboard</footer>
+  </main>
+ </div>
+</div>
+
+<script>
+function showDashboard(){
+ document.getElementById('loginPage').style.display='none';
+ document.getElementById('dashboard').style.display='block';
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
